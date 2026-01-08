@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hush Modern Restaurant</title>
+    <style>
+        /* --- CSS STYLES --- */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #121212;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18, 18, 18, 0.95);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: #ff4500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                              url("https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=2070");
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-text p {
+            color: #aaa;
+            margin-bottom: 30px;
+            max-width: 500px;
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .btn-orange {
+            background-color: #ff4500;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-orange:hover {
+            background-color: #e03e00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 69, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff4500;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #ff4500;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            color: #333;
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .section-title { margin-bottom: 60px; }
+
+        .card-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #fdfdfd;
+            padding: 40px 30px;
+            border-radius: 20px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            transition: 0.4s;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .card-icon { font-size: 3.5rem; margin-bottom: 20px; }
+
+        .card-active { border: 2px solid #ff4500; }
+
+        .card:hover { transform: translateY(-15px); }
+
+        /* Menu Grid */
+        .menu-section { padding: 100px 10%; text-align: center; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .menu-card {
+            background-color: #1a1a1a;
+            padding: 25px;
+            border-radius: 25px;
+            transition: 0.4s;
+            text-align: left;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            color: #ff4500;
+            display: block;
+            margin-top: 15px;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* Interactive Section */
+        .interactive-section {
+            padding: 120px 10%;
+            background-color: #0d0d0d;
+        }
+
+        .interactive-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .interactive-text { flex: 1; min-width: 300px; }
+
+        .interactive-image { flex: 1; min-width: 300px; display: flex; justify-content: center; }
+
+        .interactive-image img {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 69, 0, 0.15);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        /* Mobile Adjustments */
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 5%; }
+            .hamburger { display: block; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #121212;
+                flex-direction: column;
+                padding: 40px;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .nav-links.active { display: flex; }
+            .btn-primary { display: none; }
+            .hero-text { text-align: center; }
+            .hero-text p { margin: 0 auto 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="logo">HUSH.</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-buttons">
+        <button class="btn-primary">Book Table</button>
+        <div class="hamburger" id="hamburger">☰</div>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="hero-text">
+        <h1>Hush Modern <br> Sushi House</h1>
+        <p>Experience the art of Japanese cuisine through fresh ingredients and contemporary culinary techniques.</p>
+        <button class="btn-orange">Explore Menu</button>
+    </div>
+</header>
+
+<section class="features" id="about">
+    <div class="section-title">
+        <p style="color:#ff4500; font-weight: bold; letter-spacing: 2px;">DISCOVER</p>
+        <h2 style="font-size: 2.8rem;">Our Excellence</h2>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <div class="card-icon">🍣</div>
+            <h3>Premium Grade</h3>
+            <p>Sourcing only A5 grade fish and organic seasonal vegetables daily.</p>
+        </div>
+
+        <div class="card card-active">
+            <div class="card-icon">🥢</div>
+            <h3>Master Chefs</h3>
+            <p>Our kitchen is led by masters with decades of traditional experience.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚚</div>
+            <h3>Stay Fresh</h3>
+            <p>Temperature-controlled delivery within 30 minutes of preparation.</p>
+        </div>
+    </div>
+</section>
+
+<section class="menu-section" id="menu">
+    <div class="section-title">
+        <p style="color:#ff4500; font-weight: bold; letter-spacing: 2px;">THE MENU</p>
+        <h2 style="font-size: 2.8rem;">Signature Rolls</h2>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1000" alt="Salmon">
+            <h3>Salmon Nigiri</h3>
+            <p>Fresh Atlantic salmon served over premium vinegared rice.</p>
+            <span class="price">$14.00</span>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?q=80&w=1000" alt="Tuna">
+            <h3>Spicy Tuna Roll</h3>
+            <p>Aged bluefin tuna with house-made spicy mayo and sesame.</p>
+            <span class="price">$12.00</span>
+        </div>
+
+        <div class="menu-card card-active" style="border: 1.5px solid #ff4500;">
+            <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?q=80&w=1000" alt="Dragon">
+            <h3>Dragon King Roll</h3>
+            <p>Eel, cucumber, and topped with sliced avocado and roe.</p>
+            <span class="price">$18.00</span>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?q=80&w=1000" alt="Shrimp">
+            <h3>Tempura Shrimp</h3>
+            <p>Hand-battered tiger shrimp with a light sweet soy reduction.</p>
+            <span class="price">$13.00</span>
+        </div>
+    </div>
+</section>
+
+<section class="interactive-section">
+    <div class="interactive-container">
+        <div class="interactive-text">
+            <span style="color:#ff4500; font-weight: bold;">BESPOKE DINING</span>
+            <h2 style="font-size: 3rem; margin: 15px 0 25px;">Customize Your <br> Own Experience</h2>
+            <p style="color: #aaa; margin-bottom: 35px;">Select your own combination of fish, textures, and sauces to create a plate that is uniquely yours.</p>
+            <button class="btn-orange">Start Designing</button>
+        </div>
+        <div class="interactive-image">
+            <img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?q=80&w=1000" alt="Special Plate">
+        </div>
+    </div>
+</section>
+
+<script>
+    // --- JAVASCRIPT ---
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    const navbar = document.getElementById("navbar");
+
+    // Toggle Mobile Menu
+    hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Change Navbar background on scroll
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.style.background = '#121212';
+            navbar.style.padding = '10px 10%';
+        } else {
+            navbar.style.background = 'rgba(18, 18, 18, 0.95)';
+            navbar.style.padding = '20px 10%';
+        }
+    });
+</script>
+
+</body>
+</html>
